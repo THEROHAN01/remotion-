@@ -1,0 +1,6 @@
+# Footage stays out of Git: this repo is public, and GitHub refuses files over 100 MB.
+# The manifest and README are tracked, so every session knows what footage exists.
+*
+!.gitignore
+!README.md
+!footage.json
