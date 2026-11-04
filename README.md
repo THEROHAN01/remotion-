@@ -2,6 +2,10 @@
 
 **Local setup:** `curl -fsSL https://raw.githubusercontent.com/THEROHAN01/remotion-/main/scripts/setup-local.sh | bash` (clones, installs, checks ffmpeg). Rendered examples are in `out/`.
 
+**Video editing tools:** `bash scripts/setup-video-tools.sh` installs Remotion's deps, faster-whisper and yt-dlp (FFmpeg required). `scripts/transcribe.py <video>` writes word-level captions in Remotion's `Caption` format plus an `.srt`.
+
+**Raw footage:** put source clips in `raw-footages/` and run `node scripts/tag-footage.mjs` to name them `YYYY-MM-DD_name.ext` (recording date) and list them in `raw-footages/footage.json`. The clips aren't committed; see `raw-footages/README.md`.
+
 Props-driven, batch-renderable motion templates. Each one has a Zod schema (editable in the Studio sidebar) and example variants in `data/`.
 
 | Template | Compositions | Storyboard | Example data |
