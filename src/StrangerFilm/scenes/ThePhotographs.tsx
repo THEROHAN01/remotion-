@@ -7,7 +7,7 @@ import { clamp, COLORS, EASE, EASE_IN, EASE_IN_OUT, FONTS, type PhotoKey } from 
 const FW = 660;
 const FH = 860;
 const GAP = 34;
-const STRIP_KEYS: PhotoKey[] = ["candid", "hero", "portrait", "additional", "candid"];
+const STRIP_KEYS: PhotoKey[] = ["walk", "night", "portrait", "mirror", "candid"];
 const CENTER = 2;
 const CENTER_X = GAP + CENTER * (FW + GAP) + FW / 2;
 const STRIP_TOP = 960 - (FH + 108) / 2;
@@ -16,7 +16,7 @@ const STRIP_TOP = 960 - (FH + 108) / 2;
 const BIG = { left: 70, top: 290, w: 940, h: 1300 };
 const SMALL = { left: 540 - FW / 2, top: STRIP_TOP + 54, w: FW, h: FH };
 
-const SHEET_KEYS: PhotoKey[] = ["hero", "portrait", "candid", "additional", "portrait", "hero", "candid", "additional", "hero"];
+const SHEET_KEYS: PhotoKey[] = ["hero", "walk", "candid", "mirror", "portrait", "night", "additional", "walk", "night"];
 
 // SCENE 05 - Her photographs (780-989). The most visual section: a strip of large
 // frames tracking past, the centre frame growing into a print that fills the screen with
@@ -113,7 +113,7 @@ export const ThePhotographs: React.FC = () => {
               opacity: interpolate(pol1, [0, 0.3], [0, 1], clamp),
             }}
           >
-            <CinematicPhotoFrame photo="candid" variant="polaroid" radius={0} style={{ width: 360, height: 390 }} />
+            <CinematicPhotoFrame photo="walk" variant="polaroid" radius={0} style={{ width: 360, height: 390 }} />
           </div>
           <div
             style={{
@@ -125,7 +125,7 @@ export const ThePhotographs: React.FC = () => {
               opacity: interpolate(pol2, [0, 0.3], [0, 1], clamp),
             }}
           >
-            <CinematicPhotoFrame photo="additional" variant="polaroid" radius={0} style={{ width: 340, height: 370 }}>
+            <CinematicPhotoFrame photo="night" variant="polaroid" radius={0} style={{ width: 340, height: 370 }}>
               <div
                 style={{
                   position: "absolute",

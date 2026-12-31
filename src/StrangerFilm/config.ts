@@ -35,11 +35,18 @@ export const COLORS = {
 
 // Photos live in public/stranger/photos. Replace the files, or point these at new names.
 // `position` is the CSS object-position used to keep the subject in frame when cropping.
+// The real photos live in public/stranger/private/, which is git-ignored (this repo is
+// public, so personal photos are never committed). Set PHOTO_DIR to "stranger/photos"
+// to render with the committed placeholders instead.
+const PHOTO_DIR = "stranger/private";
 export const PHOTOS = {
-  hero: { src: "stranger/photos/hero.jpg", position: "50% 35%" },
-  portrait: { src: "stranger/photos/portrait.jpg", position: "50% 30%" },
-  candid: { src: "stranger/photos/candid.jpg", position: "50% 40%" },
-  additional: { src: "stranger/photos/additional.jpg", position: "50% 35%" },
+  hero: { src: `${PHOTO_DIR}/hero.jpg`, position: "50% 26%" }, // profile card, match circle
+  portrait: { src: `${PHOTO_DIR}/portrait.jpg`, position: "50% 34%" }, // the big full-screen print
+  candid: { src: `${PHOTO_DIR}/candid.jpg`, position: "52% 28%" }, // polaroid
+  additional: { src: `${PHOTO_DIR}/additional.jpg`, position: "56% 18%" }, // polaroid
+  walk: { src: `${PHOTO_DIR}/walk.jpg`, position: "68% 30%" },
+  mirror: { src: `${PHOTO_DIR}/mirror.jpg`, position: "56% 24%" },
+  night: { src: `${PHOTO_DIR}/night.jpg`, position: "50% 22%" },
 } as const;
 export type PhotoKey = keyof typeof PHOTOS;
 

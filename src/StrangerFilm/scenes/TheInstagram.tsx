@@ -20,7 +20,7 @@ const STRIP_TOP = 960 - (FRAME_H + MARGIN * 2) / 2;
 const CIRCLE = { x: 463, y: MATCH_CIRCLES_TOP + 95, size: 190 };
 
 // Which frames carry a photograph; the rest stay empty, like an unexposed contact strip.
-const FRAME_PHOTOS: Record<number, "hero" | "candid"> = { 1: "hero", 3: "candid" };
+const FRAME_PHOTOS: Record<number, "hero" | "night" | "additional"> = { 1: "hero", 3: "night", 5: "additional" };
 
 // Faint contact-sheet ruling behind the strip.
 const ContactSheet: React.FC<{ readonly opacity: number }> = ({ opacity }) => (
