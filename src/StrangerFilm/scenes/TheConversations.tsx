@@ -43,7 +43,7 @@ export const TheConversations: React.FC = () => {
   const band = interpolate(frame, [176, 198], [0, 1], { ...clamp, easing: EASE_IN_OUT });
   // film burn out: three spots bloom and merge, then the frame overexposes to cream
   const burn = (d: number) => interpolate(frame, [214 + d, 238 + d], [0, 1], { ...clamp, easing: EASE_IN });
-  const flash = interpolate(frame, [228, 242, 256], [0, 0.85, 1], clamp);
+  const flash = interpolate(frame, [228, 242, 256], [0, 0.6, 0.7], clamp);
   const push = interpolate(frame, [0, 256], [1, 1.06], { ...clamp, easing: EASE_IN_OUT });
 
   return (
@@ -194,7 +194,7 @@ export const TheConversations: React.FC = () => {
         <BurnSpot x={620} y={1000} size={800} p={burn(12)} />
       </AbsoluteFill>
       <AbsoluteFill style={{ backgroundColor: COLORS.cream, opacity: flash, mixBlendMode: "screen" }} />
-      <AbsoluteFill style={{ backgroundColor: COLORS.cream, opacity: interpolate(frame, [244, 256], [0, 1], { ...clamp, easing: EASE_IN }) }} />
+      <AbsoluteFill style={{ backgroundColor: COLORS.cream, opacity: interpolate(frame, [244, 256], [0, 0.45], { ...clamp, easing: EASE_IN }) }} />
     </AbsoluteFill>
   );
 };

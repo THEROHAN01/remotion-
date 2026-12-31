@@ -61,13 +61,13 @@ export const TheConclusion: React.FC = () => {
         REEL 06 · {String(Math.floor(reel * 24) + 1).padStart(2, "0")}
       </div>
 
-      <KineticTypography text="WE HAVEN'T EVEN MET..." at={6} mode="chars" stagger={1.2} duration={16} exitAt={36} exitDuration={8} size={84} tracking={0.03} style={CENTER} />
+      <KineticTypography text="WE HAVEN'T EVEN MET..." at={8} mode="chars" stagger={0.5} duration={14} exitAt={44} exitDuration={6} size={84} tracking={0.03} style={CENTER} />
       <KineticTypography
         text={"YET I SOMEHOW\nLOOK FORWARD TO\nOUR CONVERSATIONS."}
-        at={44}
+        at={50}
         mode="mask"
         duration={20}
-        exitAt={98}
+        exitAt={106}
         exitDuration={10}
         size={80}
         tracking={0.02}
@@ -75,12 +75,12 @@ export const TheConclusion: React.FC = () => {
         accent={{ lines: [1], color: COLORS.red, italic: true }}
         style={CENTER}
       />
-      <KineticTypography text={"NO SHARED\nMEMORIES YET."} at={106} mode="mask" duration={12} exitAt={125} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
-      <KineticTypography text={"NO FIRST\nMEETING."} at={130} mode="mask" duration={12} exitAt={148} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
-      <KineticTypography text={"NO IDEA WHAT\nHAPPENS NEXT."} at={152} mode="mask" duration={12} exitAt={170} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
+      <KineticTypography text={"NO SHARED\nMEMORIES YET."} at={114} mode="mask" duration={12} exitAt={132} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
+      <KineticTypography text={"NO FIRST\nMEETING."} at={136} mode="mask" duration={12} exitAt={152} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
+      <KineticTypography text={"NO IDEA WHAT\nHAPPENS NEXT."} at={156} mode="mask" duration={12} exitAt={172} exitDuration={6} font="sans" size={50} weight={600} tracking={0.12} lineHeight={1.25} style={CENTER} />
       <KineticTypography
         text={"AND THAT'S\nOKAY."}
-        at={178}
+        at={176}
         mode="mask"
         duration={14}
         exitAt={211}

@@ -26,8 +26,8 @@ export const ThePhotographs: React.FC = () => {
   const { fps } = useVideoConfig();
 
   // burn-in from scene 4
-  const fadeIn = interpolate(frame, [0, 18], [0, 1], clamp);
-  const burn = interpolate(frame, [0, 6, 22], [0.42, 0.3, 0], clamp);
+  const fadeIn = interpolate(frame, [0, 10], [0, 1], clamp);
+  const burn = interpolate(frame, [0, 6, 20], [0.3, 0.2, 0], clamp);
 
   // A: the strip tracks slowly right-to-left with the portrait arriving at centre
   const track = interpolate(frame, [0, 70], [540 - CENTER_X + 560, 540 - CENTER_X], { ...clamp, easing: EASE });
