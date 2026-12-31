@@ -10,7 +10,7 @@ const DEPTH = [
 
 // An abstract message: placeholder lines instead of words (no invented conversation).
 // `depth` 0 (front) .. 2 (far) sets scale, blur and opacity. Received bubbles are
-// slate glass, sent ones the purple-pink gradient. Springs in from its side.
+// solid deep brown, sent ones solid burgundy. Springs in from its side.
 export const MessageBubble: React.FC<{
   readonly side: "left" | "right";
   readonly at: number;
@@ -46,11 +46,9 @@ export const MessageBubble: React.FC<{
           width,
           padding: "28px 32px",
           borderRadius: sent ? "36px 36px 10px 36px" : "36px 36px 36px 10px",
-          background: sent
-            ? `linear-gradient(135deg, ${COLORS.purple} 0%, ${COLORS.pink} 100%)`
-            : "linear-gradient(180deg, rgba(247,241,255,0.14) 0%, rgba(247,241,255,0.08) 100%)",
-          border: sent ? "none" : "1px solid rgba(247,241,255,0.18)",
-          boxShadow: sent ? "0 24px 60px rgba(153,41,234,0.35)" : "0 24px 60px rgba(5,2,18,0.4)",
+          backgroundColor: sent ? COLORS.burgundy : COLORS.brown,
+          border: `1px solid rgba(231,216,192,${sent ? 0.12 : 0.18})`,
+          boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
           display: "flex",
           flexDirection: "column",
           gap: 14,
@@ -63,8 +61,8 @@ export const MessageBubble: React.FC<{
               height: 15,
               width: `${w * 100}%`,
               borderRadius: 8,
-              backgroundColor: COLORS.white,
-              opacity: sent ? 0.75 : 0.45,
+              backgroundColor: COLORS.cream,
+              opacity: sent ? 0.7 : 0.45,
             }}
           />
         ))}
@@ -77,7 +75,7 @@ export const MessageBubble: React.FC<{
             fontSize: 19,
             fontWeight: 600,
             letterSpacing: "0.22em",
-            color: COLORS.muted,
+            color: COLORS.beige,
           }}
         >
           {label}
@@ -104,8 +102,8 @@ export const TypingIndicator: React.FC<{ readonly at: number; readonly until: nu
         gap: 12,
         padding: "24px 30px",
         borderRadius: "32px 32px 32px 10px",
-        background: "rgba(247,241,255,0.12)",
-        border: "1px solid rgba(247,241,255,0.18)",
+        backgroundColor: COLORS.brown,
+        border: "1px solid rgba(231,216,192,0.18)",
         opacity: vis,
         ...style,
       }}
@@ -119,7 +117,7 @@ export const TypingIndicator: React.FC<{ readonly at: number; readonly until: nu
               width: 16,
               height: 16,
               borderRadius: 8,
-              backgroundColor: COLORS.lavender,
+              backgroundColor: COLORS.cream,
               opacity: 0.4 + lift * 0.6,
               translate: `0 ${-lift * 8}px`,
             }}

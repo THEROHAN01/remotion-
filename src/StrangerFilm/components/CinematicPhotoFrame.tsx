@@ -1,44 +1,32 @@
 import type React from "react";
-import { AbsoluteFill, Img, interpolate, staticFile } from "remotion";
+import { Img, interpolate, staticFile } from "remotion";
 import { clamp, COLORS, PHOTO_GRADE, PHOTOS, type PhotoKey } from "../config";
 
-// A photograph with a natural grade. Environment light (lavender/pink) is a soft-light
-// layer on top rather than a filter, so skin tones stay true. `reveal` 0..1 develops it
-// in from blurred and dim. `variant` picks the frame: bare, a thin print border, or glass.
+// A photograph with a natural, restored-print grade. `reveal` 0..1 develops it in, like
+// a print in the tray: from soft, dim and desaturated to full colour.
+// `variant`: bare | print (thin cream border) | polaroid (thick bottom).
 export const CinematicPhotoFrame: React.FC<{
   readonly photo: PhotoKey;
   readonly reveal?: number;
-  readonly tint?: number;
   readonly blur?: number;
   readonly brightness?: number;
   readonly radius?: number;
-  readonly variant?: "bare" | "print" | "glass";
+  readonly variant?: "bare" | "print" | "polaroid";
   readonly style?: React.CSSProperties;
-}> = ({ photo, reveal = 1, tint = 0.18, blur = 0, brightness = 1, radius = 24, variant = "bare", style }) => {
+  readonly children?: React.ReactNode;
+}> = ({ photo, reveal = 1, blur = 0, brightness = 1, radius = 4, variant = "bare", style, children }) => {
   const { src, position } = PHOTOS[photo];
-  const b = interpolate(reveal, [0, 1], [14, 0], clamp) + blur;
-  const frameStyle: React.CSSProperties =
+  const b = interpolate(reveal, [0, 1], [12, 0], clamp) + blur;
+  const sat = interpolate(reveal, [0, 1], [0.2, 1], clamp);
+  const pad: React.CSSProperties =
     variant === "print"
-      ? { padding: 12, backgroundColor: COLORS.white, boxShadow: "0 40px 90px rgba(6,3,20,0.55)" }
-      : variant === "glass"
-        ? {
-            padding: 10,
-            backgroundColor: "rgba(247,241,255,0.08)",
-            border: "1px solid rgba(247,241,255,0.22)",
-            boxShadow: "0 40px 90px rgba(6,3,20,0.5), inset 0 1px 0 rgba(255,255,255,0.15)",
-          }
+      ? { padding: 14, backgroundColor: COLORS.cream, boxShadow: "0 30px 70px rgba(0,0,0,0.55)" }
+      : variant === "polaroid"
+        ? { padding: "18px 18px 76px", backgroundColor: COLORS.cream, boxShadow: "0 30px 70px rgba(0,0,0,0.55)" }
         : {};
   return (
-    <div
-      style={{
-        position: "relative",
-        borderRadius: radius + (variant === "bare" ? 0 : 10),
-        opacity: interpolate(reveal, [0, 0.5], [0, 1], clamp),
-        ...frameStyle,
-        ...style,
-      }}
-    >
-      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: radius, overflow: "hidden" }}>
+    <div style={{ position: "relative", borderRadius: radius, opacity: interpolate(reveal, [0, 0.5], [0, 1], clamp), ...pad, ...style }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", borderRadius: radius, overflow: "hidden", backgroundColor: COLORS.brown }}>
         <Img
           src={staticFile(src)}
           style={{
@@ -48,18 +36,12 @@ export const CinematicPhotoFrame: React.FC<{
             height: "100%",
             objectFit: "cover",
             objectPosition: position,
-            filter: `${PHOTO_GRADE} brightness(${(0.8 + reveal * 0.2) * brightness})${b > 0.05 ? ` blur(${b}px)` : ""}`,
-            scale: String(1.05 - reveal * 0.05),
-          }}
-        />
-        <AbsoluteFill
-          style={{
-            mixBlendMode: "soft-light",
-            opacity: tint,
-            background: `linear-gradient(160deg, ${COLORS.lavender} 0%, transparent 50%, ${COLORS.pink} 100%)`,
+            filter: `${PHOTO_GRADE} saturate(${sat}) brightness(${(0.78 + reveal * 0.22) * brightness})${b > 0.05 ? ` blur(${b}px)` : ""}`,
+            scale: String(1.04 - reveal * 0.04),
           }}
         />
       </div>
+      {children}
     </div>
   );
 };

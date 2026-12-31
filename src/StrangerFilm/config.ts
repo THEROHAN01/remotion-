@@ -1,7 +1,7 @@
 import { loadFont } from "@remotion/fonts";
 import { Easing, staticFile } from "remotion";
 
-// Central configuration for "From a Match to a Notification".
+// Central configuration for "From a Match to a Notification" (V3: modern vintage cinema).
 // Swap photos, retime scenes or change the palette here; scene code reads only from this file.
 
 export const FPS = 30;
@@ -11,28 +11,26 @@ export const HEIGHT = 1920;
 // Scene windows in absolute frames. Each scene also keeps rendering for OVERLAP frames past
 // its end, so the next scene can fade in over it.
 export const SCENES = {
-  scroll: { from: 0, duration: 150 },
+  hinge: { from: 0, duration: 150 },
   match: { from: 150, duration: 180 },
   instagram: { from: 330, duration: 210 },
   conversations: { from: 540, duration: 240 },
-  unexpected: { from: 780, duration: 240 },
-  realityCheck: { from: 1020, duration: 150 },
-  nextChapter: { from: 1170, duration: 180 },
+  photographs: { from: 780, duration: 210 },
+  conclusion: { from: 990, duration: 210 },
+  ending: { from: 1200, duration: 150 },
 } as const;
 export const OVERLAP = 16;
 export const TOTAL_FRAMES = 1350;
 
-// "Midnight digital cinema"
+// Restored analogue palette. Solid colours only: black and cream are the foundation,
+// burgundy and faded red are occasional accents. No gradient backgrounds.
 export const COLORS = {
-  midnight: "#0B0A16",
-  violet: "#211638",
-  purple: "#9929EA",
-  pink: "#FF5FCF",
-  lavender: "#B9A2FF",
-  yellow: "#FAEB92",
-  white: "#F7F1FF",
-  slate: "#353047",
-  muted: "#A89EC2", // lavender-grey for small UI labels
+  ink: "#171313",
+  brown: "#302020",
+  burgundy: "#713B40",
+  red: "#A65B58",
+  cream: "#E7D8C0",
+  beige: "#B9A88F",
 } as const;
 
 // Photos live in public/stranger/photos. Replace the files, or point these at new names.
@@ -54,20 +52,25 @@ export const AUDIO = {
 
 // Lengths in seconds (public/stranger/sfx, built by scripts/stranger-audio.py).
 export const SFX_LENGTHS = {
-  "phone-wake": 1.2,
-  "ui-tick": 0.06,
-  scroll: 0.7,
+  "projector-start": 3.0,
+  "projector-loop": 6.0,
+  "projector-stop": 2.5,
+  "film-reel": 2.0,
+  "film-slide": 1.4,
+  shutter: 0.32,
+  notification: 1.4,
+  keyboard: 1.6,
+  "typing-dots": 0.9,
+  paper: 1.2,
+  "page-turn": 0.9,
+  "film-burn": 1.8,
+  "whoosh-soft": 1.1,
+  "impact-soft": 2.5,
+  "message-pop": 0.25,
+  click: 0.05,
   "card-swoosh": 0.9,
   "match-chime": 2.4,
-  "impact-soft": 2.5,
-  "app-switch": 1.6,
-  "whoosh-soft": 1.1,
-  "ig-ping": 1.4,
-  "message-pop": 0.25,
-  "typing-dots": 0.9,
-  keyboard: 1.6,
-  click: 0.05,
-  "projector-stop": 2.5,
+  scroll: 0.7,
 } as const;
 export type SfxName = keyof typeof SFX_LENGTHS;
 
@@ -110,9 +113,9 @@ loadFont({
   weight: "400",
 });
 
-// Photo grade: natural colour, a touch of contrast. Lavender/pink light is added as a
-// separate soft-light layer in CinematicPhotoFrame, so skin tones stay natural.
-export const PHOTO_GRADE = "contrast(1.04) saturate(1.03)";
+// Photo grade: natural colour, restored-print contrast, a hair of desaturation.
+// No sepia: skin tones stay true.
+export const PHOTO_GRADE = "contrast(1.06) saturate(0.94)";
 
 export const clamp = {
   extrapolateLeft: "clamp",

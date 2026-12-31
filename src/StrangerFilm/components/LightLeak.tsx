@@ -2,15 +2,14 @@ import type React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { clamp, COLORS, EASE_IN_OUT } from "../config";
 
-// A soft lavender/pink light leak drifting across one edge. `from`/`duration` are in the
-// parent's frames. Screen-blended, so it only ever adds light.
+// A restrained warm light leak drifting across one edge (a film effect, not a background).
+// `from`/`duration` in the parent's frames. Screen-blended, so it only adds light.
 export const LightLeak: React.FC<{
   readonly from: number;
   readonly duration: number;
   readonly side: "left" | "right" | "top";
   readonly strength?: number;
-  readonly color?: string;
-}> = ({ from, duration, side, strength = 0.5, color = COLORS.pink }) => {
+}> = ({ from, duration, side, strength = 0.35 }) => {
   const frame = useCurrentFrame() - from;
   if (frame < 0 || frame > duration) return null;
   const life = interpolate(frame, [0, duration * 0.35, duration * 0.65, duration], [0, 1, 1, 0], {
@@ -30,7 +29,7 @@ export const LightLeak: React.FC<{
         mixBlendMode: "screen",
         opacity: life * strength,
         pointerEvents: "none",
-        background: `radial-gradient(ellipse 55% 40% at ${pos}, ${color}aa 0%, ${COLORS.lavender}55 35%, transparent 70%)`,
+        background: `radial-gradient(ellipse 50% 36% at ${pos}, ${COLORS.cream}99 0%, ${COLORS.red}55 38%, transparent 70%)`,
       }}
     />
   );

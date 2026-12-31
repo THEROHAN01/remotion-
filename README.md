@@ -123,12 +123,12 @@ Props are validated against the schema before rendering, so a bad entry fails wi
 - Inter, Anton, Space Grotesk, Fraunces and Special Elite are bundled in `public/fonts` (licenses included) so renders don't need network access.
 - Remotion Agent Skills are installed in `.claude/skills` (`npx skills add remotion-dev/skills`).
 
-## A Stranger in My Notifications (`StrangerInMyNotifications`)
+## From a Match to a Notification (`FromAMatchToANotification`)
 
-A 42 s, 1080×1920 cinematic short (no voice-over) in `src/StrangerFilm/`. Seven scenes, one config file:
+A 45 s, 1080×1920 vintage-cinema short (no voice-over) in `src/StrangerFilm/`: Hinge → the match → Instagram → conversations → her photographs → "we haven't even met…" → to be continued. Solid ink-and-cream palette with burgundy accents, restored-print film texture (grain, dust, hairline scratches, gate weave, light leaks).
 
-- **Photos:** replace the placeholders in `public/stranger/photos/` (`hero.jpg` is the film-strip reveal, `portrait.jpg` the large print in the realisation scene, `candid.jpg` the polaroid, `additional.jpg` a side print). Use the same file names, or change paths and `position` (the crop focus) in `src/StrangerFilm/config.ts`.
-- **Timing, colours, fonts, audio volumes:** `src/StrangerFilm/config.ts`.
-- **Audio:** the score and sound effects are synthesized by `python3 scripts/stranger-audio.py` (numpy only, deterministic). Placeholders and grain come from `python3 scripts/stranger-placeholders.py`.
-- **Render:** `npx remotion render StrangerInMyNotifications out/stranger.mp4`, then optionally normalize loudness for Instagram:
-  `ffmpeg -i out/stranger.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5 -c:a aac -b:a 256k out/stranger-ig.mp4`
+- **Photos:** replace the placeholders in `public/stranger/photos/` (`hero.jpg` is the profile card and match photo, `portrait.jpg` the large photograph, `candid.jpg` and `additional.jpg` the polaroids and strip frames). Use the same file names, or change paths and `position` (the crop focus) in `src/StrangerFilm/config.ts`.
+- **Timing, palette, fonts, audio volumes:** `src/StrangerFilm/config.ts`. Sound-effect cues are in `src/StrangerFilm/MovieStory.tsx`.
+- **Audio:** score and sound effects are synthesized by `python3 scripts/stranger-audio.py` (numpy only, deterministic). Placeholders and grain come from `python3 scripts/stranger-placeholders.py`.
+- **Render:** `npx remotion render FromAMatchToANotification out/film.mp4`, then optionally normalize loudness for Instagram:
+  `ffmpeg -i out/film.mp4 -c:v copy -af loudnorm=I=-15:TP=-1.5 -c:a aac -b:a 256k out/film-ig.mp4`

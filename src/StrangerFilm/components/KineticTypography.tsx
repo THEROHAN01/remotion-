@@ -47,7 +47,7 @@ export const KineticTypography: React.FC<{
   tracking = 0.04,
   trackingFrom,
   lineHeight = 1.06,
-  color = COLORS.white,
+  color = COLORS.cream,
   accent,
   align = "center",
   style,
