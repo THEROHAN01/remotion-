@@ -26,7 +26,7 @@ export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="StrangerInMyNotifications"
+        id="FromAMatchToANotification"
         component={MovieStory}
         durationInFrames={TOTAL_FRAMES}
         fps={FPS}

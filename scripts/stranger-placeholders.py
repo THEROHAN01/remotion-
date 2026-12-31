@@ -16,11 +16,11 @@ ROOT = Path(__file__).resolve().parent.parent / "public" / "stranger"
 FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 
 PHOTOS = {
-    "hero": ((1080, 1350), (0.85, 0.55, 0.40), (0.20, 0.10, 0.08), 1),
-    "portrait": ((1080, 1440), (0.90, 0.68, 0.48), (0.25, 0.12, 0.09), 2),
-    "candid": ((1080, 1080), (0.70, 0.52, 0.42), (0.14, 0.10, 0.09), 3),
-    "additional": ((1080, 1350), (0.80, 0.60, 0.50), (0.18, 0.12, 0.12), 4),
-    "extra": ((1080, 1350), (0.75, 0.50, 0.35), (0.15, 0.09, 0.07), 5),
+    # neutral, cool-to-rosy tones so the draft reads like the final palette
+    "hero": ((1080, 1350), (0.80, 0.66, 0.78), (0.16, 0.12, 0.24), 1),
+    "portrait": ((1080, 1440), (0.86, 0.74, 0.80), (0.18, 0.13, 0.26), 2),
+    "candid": ((1080, 1080), (0.70, 0.64, 0.82), (0.12, 0.10, 0.22), 3),
+    "additional": ((1080, 1350), (0.84, 0.70, 0.74), (0.17, 0.12, 0.22), 4),
 }
 
 
@@ -41,7 +41,7 @@ def photo(name, size, light, dark, seed):
         r = int(20 + 70 * rng.random())
         px, py = rng.random() * w, rng.random() * h
         g = int(60 + 120 * rng.random())
-        dr.ellipse([px - r, py - r, px + r, py + r], fill=(g, int(g * 0.75), int(g * 0.5)))
+        dr.ellipse([px - r, py - r, px + r, py + r], fill=(int(g * 0.9), int(g * 0.8), g))
     bokeh = bokeh.filter(ImageFilter.GaussianBlur(18))
     im = Image.fromarray(np.clip(np.asarray(im, float) + np.asarray(bokeh, float) * 0.55, 0, 255).astype("uint8"))
     dr = ImageDraw.Draw(im)
