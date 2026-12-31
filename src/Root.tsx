@@ -19,10 +19,20 @@ import {
   LaunchPromo,
 } from "./LaunchPromo/LaunchPromo";
 import { launchPromoSchema } from "./LaunchPromo/schema";
+import { MovieStory } from "./StrangerFilm/MovieStory";
+import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./StrangerFilm/config";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="StrangerInMyNotifications"
+        component={MovieStory}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={WIDTH}
+        height={HEIGHT}
+      />
       <Composition
         id="LaunchPromo"
         component={LaunchPromo}
